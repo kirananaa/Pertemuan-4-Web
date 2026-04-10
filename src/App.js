@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { ServiceProvider } from "./context/ServiceContext";
+import Header from "./components/Header";
+import ServiceForm from "./components/ServiceForm";
+import ServiceList from "./components/ServiceList";
+import SummaryCard from "./components/SummaryCard";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ServiceProvider>
+      <div style={{ maxWidth: "800px", margin: "auto", padding: "20px" }}>
+        <Header />
+        <SummaryCard />
+        <ServiceForm />
+        <ServiceList />
+      </div>
+    </ServiceProvider>
   );
 }
 
